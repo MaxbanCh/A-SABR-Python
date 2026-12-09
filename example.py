@@ -30,7 +30,8 @@ asabr_bundle = AsabrBundle(
 )
 
 
-routing_output = router.route(src, asabr_bundle, curr_time, excluded_nodes)
+router.set_source(src)
+routing_output = router.route(asabr_bundle, curr_time, excluded_nodes)
 
 first_hop_contact = None
 for c, dests in routing_output:
@@ -38,7 +39,6 @@ for c, dests in routing_output:
         first_hop_contact = c
 
 
-print(first_hop_contact.contact_id)
 print(first_hop_contact.tx_node)
 print(first_hop_contact.rx_node)
 print(first_hop_contact.start_time)

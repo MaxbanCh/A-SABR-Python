@@ -66,6 +66,7 @@ fn make_nodes_id_map(
 #[pymethods]
 impl PyAsabrRouter {
     #[new]
+    #[pyo3(signature = (tvgutil_contact_plan_filepath, router_type, args=None))]
     fn new(
         tvgutil_contact_plan_filepath: &str,
         router_type: &str,
@@ -98,7 +99,7 @@ impl PyAsabrRouter {
         // The macro uses `?` and `return Err(..)`, so it has to run inside a
         // function/closure that returns `Result<_, ASABRError>`.
         // NOTE: macro argument order must match your current macro definition:
-        //   (id, router_type, NM, CM, prio_count, algo, multigraph, algo_args)
+        //   (id, NM, CM, prio_count, algo, multigraph, algo_args, DISTANCE)
         let build_router = || -> Result<_, ASABRError> {
             mk_router_from_graph!(
                 id,
